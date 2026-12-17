@@ -1,0 +1,29 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/intrestflow?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+  jackson:
+    generator.write-bigdecimal-as-plain: true
+app:
+  jwt-secret: ${JWT_SECRET:change-this-secret-to-a-long-random-value-at-least-32-bytes}
+  jwt-minutes: 480
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
+  accrual-cron: "0 5 0 * * *"
+---
+# Local run without MySQL:  --spring.profiles.active=h2
+spring:
+  config.activate.on-profile: h2
+  datasource:
+    url: jdbc:h2:mem:intrestflow;MODE=MySQL
+    username: sa
+    password: ""
+---
+# Optional demo records (real DB rows, clearly flagged in the UI):  --spring.profiles.active=h2,demo
+spring:
+  config.activate.on-profile: demo
